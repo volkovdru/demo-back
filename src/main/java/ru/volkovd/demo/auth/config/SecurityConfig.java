@@ -50,6 +50,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authz -> authz
                     .requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers("/api/users/me").authenticated()
+                    .requestMatchers("/api/cities/**").authenticated()
+                    .requestMatchers("/api/groups/**").authenticated()
+                    .requestMatchers("/api/employees/**").authenticated()
+                    .requestMatchers("/api/shifts/**").authenticated()
                     .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
